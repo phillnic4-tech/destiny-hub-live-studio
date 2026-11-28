@@ -1,0 +1,45 @@
+name: Build DestinyHub Live Studio for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install
+      - name: Download complete English KJV Bible
+        run: npm run download-bible
+      - name: Download bundled FFmpeg (LGPL)
+        run: npm run download-ffmpeg
+      - name: Check project
+        run: npm run check
+      - name: Build Windows installer
+        run: npm run dist
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DestinyHub-Live-Studio-Windows-Installer
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish to GitHub Releases (latest build)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: DestinyHub Live Studio - latest installer
+          files: dist/*.exe
+          prerelease: true
