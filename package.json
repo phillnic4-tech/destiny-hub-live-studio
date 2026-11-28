@@ -1,0 +1,72 @@
+{
+  "name": "destinyhub-live-studio",
+  "version": "1.1.0",
+  "description": "Independent DestinyHub church production, projection, recording and RTMP/RTMPS streaming studio. No OBS dependency.",
+  "main": "main.js",
+  "author": "DestinyHub Church",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never",
+    "download-bible": "node scripts/download-kjv.js",
+    "check": "node scripts/check-project.js",
+    "download-ffmpeg": "node scripts/download-ffmpeg.js",
+    "test:ui": "node tests/preview-program.test.js"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
+    "playwright": "^1.48.0"
+  },
+  "build": {
+    "appId": "church.destinyhub.livestudio",
+    "productName": "DestinyHub Live Studio",
+    "files": [
+      "main.js",
+      "preload.js",
+      "preload-output.js",
+      "rtmp.js",
+      "streamer.js",
+      "index.html",
+      "styles.css",
+      "output.html",
+      "output.js",
+      "engine/**/*",
+      "assets/**/*",
+      "bible/kjv.json",
+      "scripts/check-project.js",
+      "README.md"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DestinyHub Live Studio",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "runAfterFinish": true
+    },
+    "extraResources": [
+      {
+        "from": "bin/ffmpeg.exe",
+        "to": "ffmpeg/ffmpeg.exe"
+      }
+    ],
+    "artifactName": "DestinyHub-Live-Studio-Setup-${version}.${ext}"
+  }
+}

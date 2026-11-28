@@ -1,0 +1,27 @@
+DESTINYHUB LIVE STUDIO 0.6 — START HERE
+
+This folder is the complete source-code project from the DestinyHub Live Studio 0.6 build kit.
+It includes the Electron app files, engine files, output-window files, styles, assets, scripts,
+and Windows installer instructions.
+
+IMPORTANT: This is source code, not a verified finished Windows installer. The project status
+file docs/STATUS-0.6.md lists what was tested and what still needs testing. In particular,
+it has not been tested in Electron on Windows with your actual camera, microphone, HDMI TV,
+or a real YouTube/Facebook stream.
+
+SETUP ON WINDOWS
+1. Extract this ZIP.
+2. Open the extracted DestinyHubLiveStudio folder in VS Code (File > Open Folder).
+3. Open Terminal > New Terminal in VS Code. Confirm the terminal is inside this folder.
+4. Run: npm install
+5. Run: npm run download-bible
+   This downloads the public-domain KJV data once; internet is needed for this step.
+6. Run: npm run download-ffmpeg
+   This downloads the LGPL Windows FFmpeg executable used as an AAC audio fallback.
+7. Run: npm run check
+8. If the check passes, run: npm start
+
+Do not delete or rename the engine, assets, scripts, or other project folders.
+Keep your stream key private. The app stores it using Electron secure storage when available.
+
+For Windows installer instructions, read WINDOWS-INSTALLER-INSTRUCTIONS.txt.
